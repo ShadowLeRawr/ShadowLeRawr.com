@@ -499,6 +499,8 @@ body.fire-mode .fury { --glow: 2.6; --slit: .45; }
 .link:active { --lift: 2px; box-shadow: 0 2px 0 #0b0807; }
 
 .link--wide { grid-column: 1 / -1; }
+/* an odd button left over at the end gets the full row instead of half */
+.links > .link:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .link_icon {
   flex: none;
