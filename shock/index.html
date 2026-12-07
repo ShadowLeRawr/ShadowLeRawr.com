@@ -1,0 +1,148 @@
+<!--
+-----------------
+"Shock the dragon" page: viewers donate on Ko-fi, Streamer.bot fires the PiShock live on stream.
+
+HOW TO EDIT: change the CONFIG block near the bottom of this file.
+Keep the amounts the same as the Ko-fi tiers in Streamer.bot (PiShockEasy\panel.html)
+and the suggested amounts on Ko-fi (Settings -> Payment -> Tip settings).
+This page only shows prices; Streamer.bot decides what actually fires.
+-----------------
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shock the Dragon · ShadowLeRawr</title>
+    <meta name="description" content="Donate on Ko-fi and ShadowLeRawr's shocker goes off live on stream.">
+    <meta name="author" content="ShadowLeRawr">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Shock the Dragon">
+    <meta property="og:description" content="Donate on Ko-fi and the shocker goes off live on stream. Bigger donation, bigger shock.">
+    <meta property="og:image" content="https://shadowlerawr.com/img/logo.png">
+    <meta property="og:url" content="https://shadowlerawr.com/shock/">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#16110f">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Inter:wght@400;600;800&family=Sarpanch:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+
+    <style>
+      .shock .card { margin-top: 2rem; }
+      .shock .title { font-size: clamp(2.1rem, 8vw, 3.2rem); }
+      .shock .intro { margin-top: .9rem; max-width: 40ch; color: var(--smoke); }
+      .bolt { font-size: 3rem; line-height: 1; animation: wobble 2s ease-in-out infinite; }
+
+      .tiers { display: grid; gap: .75rem; }
+      .tier {
+        display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; align-items: center;
+        padding: 1rem 1.1rem; border-radius: 14px; background: var(--ash);
+        border: 1px solid rgba(241, 231, 216, .08); box-shadow: var(--shadow-hard);
+      }
+      .tier--top {
+        background: linear-gradient(100deg, rgba(255,59,59,.22), rgba(255,138,61,.18)), var(--ash);
+        border-color: rgba(255, 138, 61, .45);
+      }
+      .tier_price {
+        grid-row: span 2; font-family: var(--font-display); font-size: 2rem; line-height: 1;
+        color: var(--flame-2); text-align: center; min-width: 3.2ch;
+      }
+      .tier_price small { display: block; font-family: var(--font-body); font-size: .7rem; color: var(--smoke); margin-top: .25rem; }
+      .tier_name { font-weight: 800; font-size: 1.05rem; }
+      .tier_desc { color: var(--smoke); font-size: .9rem; }
+      .tier .btn { grid-column: 1 / -1; margin-top: .7rem; text-align: center; text-decoration: none; display: block; }
+
+      .how { margin-top: 1.4rem; display: grid; gap: .6rem; counter-reset: step; }
+      .how div { padding-left: 2.2rem; position: relative; font-size: .92rem; color: var(--smoke); }
+      .how div::before {
+        counter-increment: step; content: counter(step);
+        position: absolute; left: 0; top: .05rem; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+        display: grid; place-items: center; font-weight: 800; font-size: .8rem;
+        background: var(--grad-fire); color: #1a0d09;
+      }
+      .how b { color: var(--bone); }
+      .fine {
+        margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid rgba(241, 231, 216, .1);
+        font-size: .8rem; color: var(--smoke); opacity: .85;
+      }
+      .back { display: inline-block; margin-bottom: .3rem; }
+    </style>
+  </head>
+
+  <body class="shock">
+    <main class="den">
+      <header class="hero">
+        <div class="bolt" aria-hidden="true">⚡</div>
+        <h1 class="title" id="title"></h1>
+        <p class="intro" id="intro"></p>
+      </header>
+
+      <section class="card">
+        <div class="tiers" id="tiers"></div>
+
+        <div class="how">
+          <div><b>Pick a shock.</b> Each one has a minimum. Pay more and you get the biggest one you reached.</div>
+          <div><b>Donate on Ko-fi.</b> Enter at least that amount. A message is optional.</div>
+          <div><b>Watch the stream.</b> The shock fires a few seconds after Ko-fi confirms the payment.</div>
+        </div>
+
+        <p class="fine" id="fine"></p>
+      </section>
+
+      <footer class="footer">
+        <p class="back"><a href="/">← Back to ShadowLeRawr</a></p>
+        <p class="footer_small">The walls have ears. Fury is listening. 🐺</p>
+      </footer>
+    </main>
+
+    <script>
+      // ======================================================================
+      //  EDIT THIS PART. Keep the amounts the same as the Ko-fi tiers in
+      //  Streamer.bot and the suggested amounts on Ko-fi.
+      // ======================================================================
+      const CONFIG = {
+        kofiUrl: "https://ko-fi.com/thatgaydragon",
+        currency: "$",
+        title: "Shock the Dragon",
+        intro: "Donate on Ko-fi and the shocker goes off live on stream. Bigger donation, bigger shock.",
+        tiers: [
+          { amount: 3,  name: "Zap",       description: "A quick little zap." },
+          { amount: 5,  name: "Jolt",      description: "A proper shock, a few seconds long." },
+          { amount: 10, name: "Big Shock", description: "The strongest one. Make it count." },
+        ],
+        fineprint: "Donations are tips and aren't refunded. For safety, shocks have a strength limit and a " +
+                   "spam limit, so if a lot happens at once or the shocker is paused, your shock may be skipped.",
+      };
+      // ======================================================================
+
+      const $ = id => document.getElementById(id);
+      const fmt = n => CONFIG.currency + (Number.isInteger(n) ? n : n.toFixed(2));
+
+      $("title").textContent = CONFIG.title;
+      $("intro").textContent = CONFIG.intro;
+      $("fine").textContent = CONFIG.fineprint;
+
+      const tiers = [...CONFIG.tiers].sort((a, b) => a.amount - b.amount);
+      tiers.forEach((t, i) => {
+        const card = document.createElement("div");
+        card.className = "tier" + (i === tiers.length - 1 ? " tier--top" : "");
+        card.innerHTML = '<div class="tier_price"></div><div class="tier_name"></div><div class="tier_desc"></div>' +
+                         '<a class="btn btn--hot" target="_blank" rel="noopener"></a>';
+        card.querySelector(".tier_price").innerHTML = fmt(t.amount) + "<small>or more</small>";
+        card.querySelector(".tier_name").textContent = t.name;
+        card.querySelector(".tier_desc").textContent = t.description;
+        const a = card.querySelector("a");
+        a.href = CONFIG.kofiUrl;
+        a.textContent = "Donate " + fmt(t.amount) + " on Ko-fi";
+        $("tiers").appendChild(card);
+      });
+    </script>
+  </body>
+</html>

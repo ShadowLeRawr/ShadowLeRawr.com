@@ -27,5 +27,12 @@ All colours and wallpaper paths are at the top of `css/style.css` under `:root`.
 - The NSFW tab asks for 18+ confirmation EVERY time it is opened (state law). Nothing is stored: no cookies, no local/session storage.
 - Fury growls (with sound) when someone opens the NSFW tab. The growl is synthesized in `js/main.js` (`playGrowl`), no audio file.
 
+## Shock the Dragon page (`/shock/`)
+`shock/index.html` lists the Ko-fi shock tiers ($3 Zap, $5 Jolt, $10 Big Shock); each button goes to ko-fi.com/thatgaydragon.
+The home page links to it from the SFW tab. To change names, prices or wording, edit the `CONFIG` block near the
+bottom of `shock/index.html`. **Keep the amounts the same as** the Ko-fi tiers in Streamer.bot (StreamBOT control panel)
+and the suggested amounts on Ko-fi (Settings → Payment → Tip settings). The page only shows prices; Streamer.bot
+decides what fires. The local test version with fake-donation buttons is `D:\ClaudeProjects\StreamBOT\PiShockEasy\viewer.html`.
+
 ## Cloudflare Pages settings
 Framework preset: **None** · Build command: *(empty)* · Output directory: `/`
